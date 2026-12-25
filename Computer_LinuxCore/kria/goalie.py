@@ -7,7 +7,7 @@ block in the FPGA. This is the last Python step before the hardware:
     y = strategy.update(ball)        # strategy.py
     goalie.set_target_mm(y)          # here: mm -> drive pulses -> TARGET register
 
-Register map: goalie_pcb_axi.v (the RTL in goalie_axis/rtl, ID 0x60A11E02).
+Register map: goalie_pcb_axi.v (in Computer_VerilogRTL/rtl/top, ID 0x60A11E02).
 Every constant below is copied from that file; if the RTL changes, change it
 here too. check() refuses to touch anything unless the ID register matches.
 

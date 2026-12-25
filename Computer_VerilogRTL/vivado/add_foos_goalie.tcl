@@ -4,12 +4,12 @@
 # =============================================================================
 #
 # WHAT IT DOES
-#   1. Adds the goalie Verilog (hw/rtl/goalie/) and the Pmod XDC
-#      (hw/constraints/goalie_pcb.xdc) to the project.
+#   1. Adds the goalie Verilog (rtl/) and the Pmod XDC
+#      (constraints/goalie_pcb.xdc) to the project.
 #   2. Uses vision_tracker_0's trk_conf output (the tracker's confidence k) if
 #      the block has it; otherwise ties trk_k to CONST_K (5) with a constant.
 #   3. Adds ONE block, foos_goalie_axi_0, and connects:
-#        s_axi          -> the same SmartConnect as vision_tracker_0, at 0xA000_0000
+#        s_axi          -> the same SmartConnect as vision_tracker_0, at 0xB010_0000
 #        s_axi_aclk     -> pl_clk0 (100 MHz), reset from pl_clk0's reset block
 #        ser_clk        -> pl_clk1 (200 MHz)
 #        vis_clk, trk_* -> vision_tracker_0 (its clock and outputs)
@@ -18,23 +18,19 @@
 #   4. Validates and saves. BUILD = 1 also builds and reports WNS.
 #
 # HOW TO RUN
-#   1. Copy the files from this zip into the repo:
-#        hw/rtl/goalie/*.v                  (new folder)
-#        hw/rtl/vision/tracker/vision_tracker.v   (replaces v6: + trk_conf)
-#        hw/constraints/goalie_pcb.xdc
-#        sw/scripts/add_foos_goalie.tcl
+#   1. Clone this repo. The files are found from this script's own location.
 #   2. Open the project and the block design. SAVE A COPY FIRST.
 #   3. Tcl Console:  source <path>/sw/scripts/add_foos_goalie.tcl
 #   If it stops with an error, nothing after that point was changed.
 # =============================================================================
 
 # ----------------------------- settings --------------------------------------
-set REPO    [file normalize [file join [file dirname [info script]] .. ..]]
-set RTL_DIR [file join $REPO hw rtl goalie]
-set XDC     [file join $REPO hw constraints goalie_pcb.xdc]
-set FILES   {foos_goalie_axi.v goalie_strategy.v goalie_axis_core.v goalie_profile.v
-             goalie_step_gen.v pcb_chain_io.v}
-set ADDRESS 0xA0000000  ;# goalie.py / goalie_auto.py --base
+set REPO    [file normalize [file join [file dirname [info script]] ..]]   ;# Computer_VerilogRTL
+set RTL_DIR [file join $REPO rtl]
+set XDC     [file join $REPO constraints goalie_pcb.xdc]
+set FILES   {top/foos_goalie_axi.v strategy/goalie_strategy.v motion/goalie_axis_core.v
+             motion/goalie_profile.v motion/goalie_step_gen.v link/pcb_chain_io.v}
+set ADDRESS 0xB0100000  ;# goalie.py / goalie_auto.py --base
 set BUILD   0           ;# 1 = also build the bitstream and print the timing summary
 set CONST_K 5           ;# trk_k value used when vision_tracker_0 has no trk_conf pin
                          ;# (5 = trust every prediction fully; no ramp-up on early sightings)

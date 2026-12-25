@@ -10,8 +10,7 @@
 //  on = positive, DO1 conducts READY_DELAY after SRV_ON.
 //  Machine: NC home switch opens at drv_pos <= HOME_AT, far limit at >= LIM_AT.
 //
-//  iverilog -g2005 -o sim rtl/goalie_direct_axi.v rtl/goalie_axis_core.v \
-//      rtl/goalie_profile.v rtl/goalie_step_gen.v tb/tb_goalie_direct.v && vvp sim
+//  To run it: see Computer_VerilogRTL/README.md, "Run the tests"
 // =============================================================================
 `timescale 1ns/1ps
 

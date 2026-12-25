@@ -43,7 +43,7 @@ affect status.) Don't call `home()`: the home switch never opens. The script
 uses `home_here()`.
 
 ## 3. Run
-On the KV260 (copy `sw/goalie.py` and `sw/la_bench.py` next to the bitstream):
+On the KV260 (copy `goalie.py` and `la_bench.py` from `Computer_LinuxCore/kria/` next to the bitstream):
 ```
 sudo -i; source /etc/profile.d/pynq_venv.sh
 python3 la_bench.py foospga_slow.bit
@@ -60,7 +60,7 @@ sigrok-cli -d fx2lafw --config samplerate=24m --time 8s --channels D0,D1,D2,D3 -
 
 ## 4. Decode (on the PC, Python 3, no packages needed)
 ```
-python3 tools/la_decode.py capture.vcd --expect-net 0
+python3 Computer_LinuxCore/kria/la_decode.py capture.vcd --expect-net 0
 ```
 (use the POSITION `la_bench.py` printed). Add `--events pins.csv` to dump every
 reconstructed pin change.

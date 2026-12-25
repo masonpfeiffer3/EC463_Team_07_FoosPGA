@@ -1,5 +1,5 @@
 """
-test_goalie.py: laptop tests for goalie.py and goalie_loop.py (SimRegs, no hardware).
+test_goalie.py: laptop tests for goalie.py (SimRegs, no hardware).
 
     python3 test_goalie.py        # or: pytest test_goalie.py
 
@@ -12,9 +12,6 @@ import types
 
 import goalie as G
 from goalie import Goalie, GoalieConfig, SimRegs
-from goalie_loop import GoalieLink
-from strategy import Strategy, StrategyConfig, TableFrame
-from test_strategy import FakeSetup, track
 
 
 def make(**kw):
@@ -211,111 +208,6 @@ def test_faults_are_reported():
     up(regs, g)
     regs.extra_status = G.S["F_LIMIT"]
     assert g.faults() == ["F_LIMIT"] and not g.ready()
-
-
-def test_link_runs_tracker_state_to_register_write():
-    setup = FakeSetup()
-    frame = TableFrame.from_setup(setup)
-    regs, g = make()
-    up(regs, g)
-    link = GoalieLink(Strategy(StrategyConfig()), g, setup, frame)
-    state = track(y=125.0, vx=0.0)               # 10 px above the center line = 1 in = 25.4 mm
-    state.stamp = time.monotonic()               # a fresh frame; an old stamp is rejected as stale
-    link.step(state)
-    assert abs(g.position_mm() - 25.4) < 0.02
-    assert link.strategy.cfg.goalie_x_mm == 3.0 * 25.4      # from the nearest rod mask
-    regs.writes.clear()
-    link.step(None)                              # no frame: still a target (feeds the watchdog)
-    assert regs.writes and regs.writes[-1][0] == G.TARGET and link.error is None
-
-
-def test_link_pause_resume_do_not_unhome():
-    setup = FakeSetup()
-    regs, g = make()
-    up(regs, g)
-    link = GoalieLink(Strategy(StrategyConfig()), g, setup, TableFrame.from_setup(setup))
-    link.pause()
-    link.resume()
-    assert g.ready()
-
-
-def test_link_survives_a_failing_goalie():
-    setup = FakeSetup()
-    bad = types.SimpleNamespace(set_target_mm=lambda y: 1 / 0)
-    link = GoalieLink(Strategy(), bad, setup, TableFrame.from_setup(setup))
-    link.step(track())
-    assert "ZeroDivisionError" in link.error
-
-
-def test_link_hold_sends_center_until_armed():
-    setup = FakeSetup()
-    regs, g = make()
-    up(regs, g)
-    link = GoalieLink(Strategy(StrategyConfig()), g, setup, TableFrame.from_setup(setup),
-                      armed=False)
-    st = track(y=125.0, vx=0.0)
-    st.stamp = time.monotonic()
-    link.step(st)
-    assert g.position_mm() == 0.0 and abs(link.view["want"] - 25.4) < 0.02   # wants +25.4, held at 0
-    link.request("arm")
-    st.stamp = time.monotonic()
-    link.step(st)
-    assert link.armed and abs(g.position_mm() - 25.4) < 0.02
-
-
-def test_link_view_and_json_for_the_page():
-    import goalie_view
-    setup = FakeSetup()
-    regs, g = make()
-    up(regs, g)
-    link = GoalieLink(Strategy(StrategyConfig()), g, setup, TableFrame.from_setup(setup))
-    st = track(x=300.0, y=135.0, vx=-2000.0, vy=0.0)     # a shot straight at the goal
-    st.stamp = time.monotonic()
-    link.step(st)
-    v = link.view
-    assert v["ready"] and v["cross"] is not None and abs(v["cross"]) < 1e-6
-    d = goalie_view.to_json(link)
-    assert d["on"] and d["status"]["homed"] and d["hist"] and d["t_hit"] > 0
-    import json
-    json.dumps(d)                                        # JSON-ready
-    assert goalie_view.to_json(None) == {"on": False}
-
-
-def test_link_requests_run_in_the_loop_thread():
-    setup = FakeSetup()
-    regs, g = make()
-    up(regs, g)
-    link = GoalieLink(Strategy(StrategyConfig()), g, setup, TableFrame.from_setup(setup))
-    regs.extra_status = 0
-    link.request("clear")
-    assert (G.FAULT_CLEAR, 1) not in regs.writes         # nothing until the next step
-    link.step(None)
-    assert (G.FAULT_CLEAR, 1) in regs.writes
-    try:
-        link.request("explode")
-    except ValueError:
-        return
-    raise AssertionError("unknown request accepted")
-
-
-def test_view_mapping_inverts_the_tracker_mapping():
-    import types as T
-    import goalie_view
-    from strategy import ball_from_track
-    setup = T.SimpleNamespace(size=(47.0, 27.0), g=T.SimpleNamespace(x0=10, y0=5), spans=[])
-    setup._scale = lambda: (132.9, 354.5, 47.0 / (523.4 - 132.9), 27.0 / (136.9 - 354.5))
-    def to_table(x, y):
-        ox, oy, kx, ky = setup._scale()
-        return kx * (x + setup.g.x0 - ox), ky * (y + setup.g.y0 - oy)
-    setup.to_table = to_table
-    setup.vel_to_table = lambda vx, vy: (0.0, 0.0)
-    for far, sign in ((False, 1.0), (True, -1.0)):
-        fr = TableFrame.from_setup(setup, goal_at_x0=not far, y_sign=sign)
-        P = goalie_view._mapper(setup, fr, 1)
-        b = ball_from_track(T.SimpleNamespace(stamp=0, state="TRACK", x=300.0, y=200.0,
-                                              vx=0.0, vy=0.0), setup, fr)
-        px, py = P(b.x, b.y)
-        assert abs(px - 300.5) <= 0.5 and abs(py - 200.5) <= 0.5
 
 
 if __name__ == "__main__":

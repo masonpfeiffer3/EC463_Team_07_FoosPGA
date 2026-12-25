@@ -5,7 +5,7 @@
 #  Usage: File > Project > New, RTL project, no sources, board = Kria KV260
 #  (a separate project from goalie_axis.xpr, so the two XDCs never meet), then
 #  in the Tcl console:
-#      source <path>/goalie_axis/vivado/add_goalie_direct.tcl
+#      source <path>/vivado/add_goalie_direct.tcl
 #  It adds the RTL + goalie_direct.xdc, builds block design 'goalie_direct'
 #  with the KV260 PS (pl_clk0 = 100 MHz), connects s_axi to M_AXI_HPM0_FPD,
 #  makes the 8 Pmod pins external, assigns the address, makes the wrapper.
@@ -14,11 +14,11 @@
 # =============================================================================
 
 # Find the package root: the folder that contains rtl/ (works whether this
-# script sits in goalie_axis/vivado/ or was copied to goalie_axis/).
+# script sits in vivado/ or was copied one folder up).
 set here [file normalize [file dirname [info script]]]
 set root ""
 foreach cand [list $here [file dirname $here]] {
-    if {[file isdirectory [file join $cand rtl]] && [llength [glob -nocomplain [file join $cand rtl *.v]]] > 0} {
+    if {[file isdirectory [file join $cand rtl]] && [llength [glob -nocomplain [file join $cand rtl top *.v]]] > 0} {
         set root $cand; break
     }
 }
@@ -37,10 +37,10 @@ proc add_if_missing {fileset files} {
         }
     }
 }
-add_if_missing sources_1 [list $root/rtl/goalie_direct_axi.v $root/rtl/goalie_axis_core.v \
-                               $root/rtl/goalie_profile.v $root/rtl/goalie_step_gen.v]
+add_if_missing sources_1 [list $root/rtl/top/goalie_direct_axi.v $root/rtl/motion/goalie_axis_core.v \
+                               $root/rtl/motion/goalie_profile.v $root/rtl/motion/goalie_step_gen.v]
 add_if_missing constrs_1 [list $root/constraints/goalie_direct.xdc]
-add_if_missing sim_1     [list $root/tb/tb_goalie_direct.v]
+add_if_missing sim_1     [list $root/tb/top/tb_goalie_direct.v]
 set_property top tb_goalie_direct [get_filesets sim_1]
 update_compile_order -fileset sources_1
 puts "goalie: files added"

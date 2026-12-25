@@ -10,8 +10,7 @@
 //  Prints PASS/FAIL per check, a summary at the end, and the first few
 //  mismatches in full.
 //
-//  iverilog -g2005 -o sim rtl/goalie_strategy.v tb/tb_goalie_strategy.v
-//  vvp sim +vec=vectors.txt
+//  To run it: see Computer_VerilogRTL/README.md, "Run the tests"
 // =============================================================================
 `timescale 1ns/1ps
 

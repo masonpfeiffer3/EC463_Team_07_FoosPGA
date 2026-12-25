@@ -16,8 +16,7 @@
 //  at the '595 pin, DIR pin 1 = positive, DO1 conducts READY_DELAY after EN.
 //  Machine: NC home switch opens at drv_pos <= HOME_AT, far limit at >= LIM_AT.
 //
-//  iverilog -g2005 -o sim rtl/foos_goalie_axi.v rtl/goalie_strategy.v rtl/goalie_axis_core.v \
-//      rtl/goalie_profile.v rtl/goalie_step_gen.v rtl/pcb_chain_io.v tb/tb_foos_goalie.v && vvp sim
+//  To run it: see Computer_VerilogRTL/README.md, "Run the tests"
 // =============================================================================
 `timescale 1ns/1ps
 

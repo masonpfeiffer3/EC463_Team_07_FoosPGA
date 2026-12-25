@@ -3,10 +3,11 @@
 # =============================================================================
 #  Usage (Vivado Tcl console, with a KV260 project open):
 #      set GOALIE_SLOW 0          ;# 1 = SLOW_TEST bench build (optional, default 0)
-#      source <path>/goalie_axis/vivado/add_goalie.tcl
+#      source <path>/vivado/add_goalie.tcl
 #
 #  What it does:
-#    1. adds rtl/*.v (design), constraints/goalie_pcb.xdc, tb/*.v (simulation)
+#    1. adds the PCB build's files from rtl/, constraints/goalie_pcb.xdc and
+#       tb/top/tb_goalie_pcb.v (simulation)
 #    2. in the open block design: adds goalie_pcb_axi as a module reference,
 #       connects s_axi to M_AXI_HPM0_FPD (Vivado's connection automation adds or
 #       reuses the SmartConnect + reset), ser_clk to pl_clk1, makes the 8 Pmod
@@ -25,11 +26,11 @@
 # =============================================================================
 
 # Find the package root: the folder that contains rtl/ (works whether this
-# script sits in goalie_axis/vivado/ or was copied to goalie_axis/).
+# script sits in vivado/ or was copied one folder up).
 set here [file normalize [file dirname [info script]]]
 set root ""
 foreach cand [list $here [file dirname $here]] {
-    if {[file isdirectory [file join $cand rtl]] && [llength [glob -nocomplain [file join $cand rtl *.v]]] > 0} {
+    if {[file isdirectory [file join $cand rtl]] && [llength [glob -nocomplain [file join $cand rtl top *.v]]] > 0} {
         set root $cand; break
     }
 }
@@ -45,9 +46,11 @@ proc add_if_missing {fileset files} {
         }
     }
 }
-add_if_missing sources_1 [glob $root/rtl/*.v]
+add_if_missing sources_1 [list $root/rtl/top/goalie_pcb_axi.v $root/rtl/motion/goalie_axis_core.v \
+                               $root/rtl/motion/goalie_profile.v $root/rtl/motion/goalie_step_gen.v \
+                               $root/rtl/link/pcb_chain_io.v]
 add_if_missing constrs_1 [list $root/constraints/goalie_pcb.xdc]
-add_if_missing sim_1     [glob $root/tb/*.v]
+add_if_missing sim_1     [list $root/tb/top/tb_goalie_pcb.v]
 set_property top tb_goalie_pcb [get_filesets sim_1]
 update_compile_order -fileset sources_1
 puts "goalie: files added"
