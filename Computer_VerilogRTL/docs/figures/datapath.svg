@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756.288pt" height="345.6pt" viewBox="0 0 756.288 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 756.288 345.6 
+L 756.288 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 142.992 252.288 
+L 603.36 252.288 
+L 603.36 20.448 
+L 142.992 20.448 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ececec; stroke: #808080; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 13.824 126.432 
+L 93.312 126.432 
+L 93.312 60.192 
+L 13.824 60.192 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 159.552 126.432 
+L 245.664 126.432 
+L 245.664 60.192 
+L 159.552 60.192 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 305.28 126.432 
+L 404.64 126.432 
+L 404.64 60.192 
+L 305.28 60.192 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 470.88 126.432 
+L 576.864 126.432 
+L 576.864 60.192 
+L 470.88 60.192 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 470.88 225.792 
+L 576.864 225.792 
+L 576.864 159.552 
+L 470.88 159.552 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 305.28 225.792 
+L 404.64 225.792 
+L 404.64 159.552 
+L 305.28 159.552 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 159.552 225.792 
+L 245.664 225.792 
+L 245.664 159.552 
+L 159.552 159.552 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 13.824 225.792 
+L 93.312 225.792 
+L 93.312 159.552 
+L 13.824 159.552 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 13.824 331.776 
+L 93.312 331.776 
+L 93.312 278.784 
+L 13.824 278.784 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 629.856 176.112 
+L 735.84 176.112 
+L 735.84 109.872 
+L 629.856 109.872 
+z
+" clip-path="url(#p7c6d85e6c0)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 93.312 93.312 
+Q 126.432 93.312 158.433966 93.312 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 154.433966 91.312 
+L 158.433966 93.312 
+L 154.433966 95.312 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 245.664 93.312 
+Q 275.472 93.312 304.161966 93.312 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 300.161966 91.312 
+L 304.161966 93.312 
+L 300.161966 95.312 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 404.64 82.7136 
+Q 437.76 82.7136 469.761966 82.7136 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 465.761966 80.7136 
+L 469.761966 82.7136 
+L 465.761966 84.7136 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 470.88 103.9104 
+Q 437.76 103.9104 405.758034 103.9104 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 409.758034 105.9104 
+L 405.758034 103.9104 
+L 409.758034 101.9104 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 523.872 126.432 
+Q 523.872 142.992 523.872 158.433966 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 525.872 154.433966 
+L 523.872 158.433966 
+L 521.872 154.433966 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 470.88 192.672 
+Q 437.76 192.672 405.758034 192.672 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 409.758034 194.672 
+L 405.758034 192.672 
+L 409.758034 190.672 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 305.28 192.672 
+Q 275.472 192.672 246.782034 192.672 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 250.782034 194.672 
+L 246.782034 192.672 
+L 250.782034 190.672 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 159.552 182.0736 
+Q 126.432 182.0736 94.430034 182.0736 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 98.430034 184.0736 
+L 94.430034 182.0736 
+L 98.430034 180.0736 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 93.312 203.2704 
+Q 126.432 203.2704 158.433966 203.2704 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 154.433966 201.2704 
+L 158.433966 203.2704 
+L 154.433966 205.2704 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 53.568 225.792 
+Q 53.568 252.288 53.568 277.665966 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 55.568 273.665966 
+L 53.568 277.665966 
+L 51.568 273.665966 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 628.737966 129.744 
+Q 616.608 129.744 604.478034 129.744 
+" clip-path="url(#p7c6d85e6c0)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 624.737966 127.744 
+L 628.737966 129.744 
+L 624.737966 131.744 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+    <path d="M 608.478034 131.744 
+L 604.478034 129.744 
+L 608.478034 127.744 
+z
+" clip-path="url(#p7c6d85e6c0)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: start" x="149.616" y="36.283891" transform="rotate(-0 149.616 36.283891)">KV260 FPGA</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="53.568" y="79.339891" transform="rotate(-0 53.568 79.339891)">Camera</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(37.97382 100.525803)">OV9281</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(29.003664 110.609343)">210 frames/s</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="202.608" y="79.339891" transform="rotate(-0 202.608 79.339891)">Capture</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(182.291008 99.79799)">pixels, one</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(185.602687 109.769304)">per clock</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="354.96" y="79.339891" transform="rotate(-0 354.96 79.339891)">Detect</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(334.404609 99.835178)">ball_detect</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(324.251094 110.609343)">where is the ball</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="523.872" y="79.339891" transform="rotate(-0 523.872 79.339891)">Track</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(505.683992 99.835178)">ball_track</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(491.505594 109.769304)">speed, prediction</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="523.872" y="178.692762" transform="rotate(-0 523.872 178.692762)">Strategy</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(495.049695 199.15799)">goalie_strategy</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(495.995984 209.969343)">where to stand</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="354.96" y="178.699891" transform="rotate(-0 354.96 178.699891)">Motion</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(323.066406 199.15799)">goalie_axis_core</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(317.872773 209.129304)">speed ramp, pulses</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="202.608" y="178.699891" transform="rotate(-0 202.608 178.699891)">PCB link</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(177.562219 199.15799)">pcb_chain_io</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(170.952805 209.129304)">32 bits each way</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'" transform="translate(31.896906 189.817996)">Breakout</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'" transform="translate(43.010969 200.701785)">PCB</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="53.568" y="299.587891" transform="rotate(-0 53.568 299.587891)">Servo drive</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle; fill: #404040" x="53.568" y="317.591686" transform="rotate(-0 53.568 317.591686)">and motor</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="682.848" y="129.019891" transform="rotate(-0 682.848 129.019891)">Linux</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(651.670266 149.47799)">settings, arming,</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(661.588703 159.449304)">display text</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle; fill: #404040" x="117.8208" y="88.287067" transform="rotate(-0 117.8208 88.287067)">MIPI</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(257.757469 76.151016)">8-bit grey</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(264.606609 85.723477)">pixels</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle; fill: #404040" x="437.76" y="76.12812" transform="rotate(-0 437.76 76.12812)">x, y</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle; fill: #404040" x="437.76" y="115.559686" transform="rotate(-0 437.76 115.559686)">window</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(441.256003 140.403816)">x, y, state, prediction</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(455.749831 149.976277)">(once per frame)</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(426.893281 175.178985)">target</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(425.475508 185.083477)">pulses</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(267.4395 166.418355)">step</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(259.408992 177.162886)">direction</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(262.710711 186.735347)">enable</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle; fill: #404040" x="117.8208" y="177.162886" transform="rotate(-0 117.8208 177.162886)">serial</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle; fill: #404040" x="117.8208" y="214.919686" transform="rotate(-0 117.8208 214.919686)">switches</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: start; fill: #404040" x="60.192" y="269.058847" transform="rotate(-0 60.192 269.058847)">step, direction, enable</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle; fill: #404040" x="616.608" y="97.9488" transform="rotate(-0 616.608 97.9488)">AXI</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(629.856 203.36713)">Dashed: not in this repo yet</text>
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; fill: #404040" transform="translate(629.856 213.737296)">(it is in EC551_Project).</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7c6d85e6c0">
+   <rect x="7.2" y="7.2" width="741.888" height="331.2"/>
+  </clipPath>
+ </defs>
+</svg>

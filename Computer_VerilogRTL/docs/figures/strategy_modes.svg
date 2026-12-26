@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="640.8pt" height="223.328273pt" viewBox="0 0 640.8 223.328273" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.328273 
+L 640.8 223.328273 
+L 640.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 216.128273 
+L 312.9 216.128273 
+L 312.9 20.480273 
+L 7.2 20.480273 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 297.615 81.620273 
+L 312.9 81.620273 
+L 312.9 154.988273 
+L 297.615 154.988273 
+z
+" clip-path="url(#p0e9b030efb)" style="fill: #404040"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 74.454 47.993273 
+C 76.886178 47.993273 79.219067 48.959588 80.938876 50.679397 
+C 82.658686 52.399206 83.625 54.732096 83.625 57.164273 
+C 83.625 59.596451 82.658686 61.92934 80.938876 63.64915 
+C 79.219067 65.368959 76.886178 66.335273 74.454 66.335273 
+C 72.021822 66.335273 69.688933 65.368959 67.969124 63.64915 
+C 66.249314 61.92934 65.283 59.596451 65.283 57.164273 
+C 65.283 54.732096 66.249314 52.399206 67.969124 50.679397 
+C 69.688933 48.959588 72.021822 47.993273 74.454 47.993273 
+z
+" clip-path="url(#p0e9b030efb)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 238.0035 91.838191 
+L 253.2885 91.838191 
+L 253.2885 116.294191 
+L 238.0035 116.294191 
+z
+" clip-path="url(#p0e9b030efb)"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_1">
+    <path d="M 245.646 20.480273 
+L 245.646 216.128273 
+" clip-path="url(#p0e9b030efb)" style="fill: none; stroke: #808080; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 83.625 59.609873 
+L 297.615 118.304273 
+" clip-path="url(#p0e9b030efb)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #000000"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 7.2 216.128273 
+L 7.2 20.480273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 312.9 216.128273 
+L 312.9 20.480273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 7.2 216.128273 
+L 312.9 216.128273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 7.2 20.480273 
+L 312.9 20.480273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: end; fill: #404040" x="242.589" y="210.014273" transform="rotate(-0 242.589 210.014273)">goalie rod</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: end; fill: #404040" x="295.4751" y="165.687773" transform="rotate(-0 295.4751 165.687773)">goal</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="74.454" y="81.620273" transform="rotate(-0 74.454 81.620273)">ball</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans'" transform="translate(124.30725 135.726551)">stands on the line from the</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans'" transform="translate(117.794906 145.817273)">ball to the middle of the goal</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: start" x="7.2" y="14.480273" transform="rotate(-0 7.2 14.480273)">SHADOW: no shot yet</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_10">
+    <path d="M 327.9 216.128273 
+L 633.6 216.128273 
+L 633.6 20.480273 
+L 327.9 20.480273 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 618.315 81.620273 
+L 633.6 81.620273 
+L 633.6 154.988273 
+L 618.315 154.988273 
+z
+" clip-path="url(#pb2c4deb883)" style="fill: #404040"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 395.154 103.019273 
+C 397.586178 103.019273 399.919067 103.985588 401.638876 105.705397 
+C 403.358686 107.425206 404.325 109.758096 404.325 112.190273 
+C 404.325 114.622451 403.358686 116.95534 401.638876 118.67515 
+C 399.919067 120.394959 397.586178 121.361273 395.154 121.361273 
+C 392.721822 121.361273 390.388933 120.394959 388.669124 118.67515 
+C 386.949314 116.95534 385.983 114.622451 385.983 112.190273 
+C 385.983 109.758096 386.949314 107.425206 388.669124 105.705397 
+C 390.388933 103.985588 392.721822 103.019273 395.154 103.019273 
+z
+" clip-path="url(#pb2c4deb883)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 404.325 107.299073 
+Q 427.2525 95.223923 449.190774 83.669766 
+" clip-path="url(#pb2c4deb883)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 444.719634 83.764143 
+L 449.190774 83.669766 
+L 446.583593 87.303304 
+z
+" clip-path="url(#pb2c4deb883)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 558.7035 63.278273 
+L 573.9885 63.278273 
+L 573.9885 87.734273 
+L 558.7035 87.734273 
+z
+" clip-path="url(#pb2c4deb883)"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4"/>
+   <g id="line2d_3">
+    <path d="M 566.346 20.480273 
+L 566.346 216.128273 
+" clip-path="url(#pb2c4deb883)" style="fill: none; stroke: #808080; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 450.18 83.148773 
+L 566.346 22.314473 
+L 566.346 22.314473 
+" clip-path="url(#pb2c4deb883)" style="fill: none"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 404.325 107.299073 
+L 505.206 26.594273 
+L 566.346 75.506273 
+" clip-path="url(#pb2c4deb883)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #000000"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 327.9 216.128273 
+L 327.9 20.480273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 633.6 216.128273 
+L 633.6 20.480273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 327.9 216.128273 
+L 633.6 216.128273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 327.9 20.480273 
+L 633.6 20.480273 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: end; fill: #404040" x="563.289" y="210.014273" transform="rotate(-0 563.289 210.014273)">goalie rod</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'Liberation Sans'; text-anchor: end; fill: #404040" x="616.1751" y="165.687773" transform="rotate(-0 616.1751 165.687773)">goal</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: middle" x="395.154" y="136.646273" transform="rotate(-0 395.154 136.646273)">ball</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans'" transform="translate(428.510531 133.947645)">goes to where the tracker says</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'Liberation Sans'" transform="translate(452.523656 145.817273)">the ball will cross the rod</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'Liberation Sans'; text-anchor: start" x="327.9" y="14.480273" transform="rotate(-0 327.9 14.480273)">INTERCEPT: a shot is coming</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0e9b030efb">
+   <rect x="7.2" y="20.480273" width="305.7" height="195.648"/>
+  </clipPath>
+  <clipPath id="pb2c4deb883">
+   <rect x="327.9" y="20.480273" width="305.7" height="195.648"/>
+  </clipPath>
+ </defs>
+</svg>
