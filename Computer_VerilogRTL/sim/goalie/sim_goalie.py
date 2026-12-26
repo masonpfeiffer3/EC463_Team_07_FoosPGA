@@ -1,7 +1,9 @@
 """
 sim_goalie.py -- closed-loop goalie simulation on the vision test kit's games
 
-    python3 sim_goalie.py <res dir with <scen>.csv> <scen2 dir> [--sweep]
+    python3 sim_goalie.py ../vision/work/results/v7_dark ../vision/work/frames_dark [--sweep]
+
+(run sim/vision/run.py first; the two folders are the tracker results and the truth)
 
 For each game scenario: the REAL vision RTL's per-frame tracker output (the
 test kit's Verilator run) goes through goalie_model.Strategy (the bit-exact
