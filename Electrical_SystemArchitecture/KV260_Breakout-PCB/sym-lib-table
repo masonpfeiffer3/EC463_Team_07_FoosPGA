@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "foospga-motor-io") (type "KiCad") (uri "${KIPRJMOD}/foospga-motor-io.kicad_sym") (options "") (descr ""))
+)

@@ -1,0 +1,251 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "4fd12961-3800-4594-add5-61fb7b2d9f40")
+	(paper "A4")
+	(title_block
+		(title "KV260 Motor Interface Breakout PCB")
+		(date "2026-09-19")
+		(rev "A1")
+		(company "Senior Design Group 7")
+		(comment 1 "Ethan Manfredi")
+	)
+	(lib_symbols)
+	(sheet
+		(at 21.59 21.59)
+		(size 72.39 60.96)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "20b4714e-0d80-4692-a0d6-bf82d31c86a6")
+		(property "Sheetname" "power"
+			(at 21.59 20.8784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 21.59 83.1346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "KV260_Breakout-PCB"
+				(path "/4fd12961-3800-4594-add5-61fb7b2d9f40"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 100.33 21.59)
+		(size 76.2 60.96)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "51341614-d1ab-4619-b186-c525bc61fb11")
+		(property "Sheetname" "pmod"
+			(at 100.33 20.8784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pmod.kicad_sch"
+			(at 100.33 83.1346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "KV260_Breakout-PCB"
+				(path "/4fd12961-3800-4594-add5-61fb7b2d9f40"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 100.33 93.98)
+		(size 76.2 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "63ae45db-ce83-4c7a-977d-139a205f2076")
+		(property "Sheetname" "io"
+			(at 100.33 93.2684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "io.kicad_sch"
+			(at 100.33 145.3646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "KV260_Breakout-PCB"
+				(path "/4fd12961-3800-4594-add5-61fb7b2d9f40"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 21.59 93.98)
+		(size 72.39 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7654721c-0335-4c24-bc2f-526c32a0852a")
+		(property "Sheetname" "in_chain"
+			(at 21.59 93.2684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "in_chain.kicad_sch"
+			(at 21.59 145.3646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "KV260_Breakout-PCB"
+				(path "/4fd12961-3800-4594-add5-61fb7b2d9f40"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 182.88 21.59)
+		(size 74.93 60.96)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "debe8e71-8e79-456c-a6c6-bf9809e9715e")
+		(property "Sheetname" "out_chain"
+			(at 182.88 20.8784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "out_chain.kicad_sch"
+			(at 182.88 83.1346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "KV260_Breakout-PCB"
+				(path "/4fd12961-3800-4594-add5-61fb7b2d9f40"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

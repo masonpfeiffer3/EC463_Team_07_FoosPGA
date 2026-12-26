@@ -1,0 +1,7 @@
+# KiCad's own backups, locks and per-user settings
+.history/
+*-backups/
+*.kicad_prl
+*.bak
+*.lck
+fp-info-cache
