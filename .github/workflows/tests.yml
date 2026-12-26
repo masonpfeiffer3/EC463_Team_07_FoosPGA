@@ -1,0 +1,28 @@
+# Runs every test in the repo on each push to any branch.
+name: tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator and numpy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator python3-numpy
+      - name: Run every test
+        run: /usr/bin/python3 run_tests.py
+      - name: Keep the logs if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: build/tests/*.log
