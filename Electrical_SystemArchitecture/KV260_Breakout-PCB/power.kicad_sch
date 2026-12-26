@@ -6372,7 +6372,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4.7k"
+		(property "Value" "10k"
 			(at 58.42 165.0999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6416,7 +6416,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 55.88 163.83 0)
 			(hide yes)
 			(show_name no)
