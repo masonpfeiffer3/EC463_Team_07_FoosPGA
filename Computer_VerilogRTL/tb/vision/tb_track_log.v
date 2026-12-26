@@ -1,7 +1,7 @@
 // tb_track_log.v -- the track log ring: 10,000 records written (more than its
 // 8192), then the newest 8192 read back across the wrap-around.
 //   (from hw/sim/vision)
-//   iverilog -g2005 -o tb_tl tb_track_log.v ../../rtl/vision/tracker/track_log.v && vvp tb_tl
+//   iverilog -g2005 -o build/tb_tl tb/vision/tb_track_log.v rtl/vision/track_log.v && vvp build/tb_tl
 `timescale 1ns / 1ps
 module tb_track_log;
     reg clk = 0;

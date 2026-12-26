@@ -19,6 +19,8 @@
 //                  [11] auto re-learn after a big lighting change (1)
 //                  [12] rescue: when the tracker coasts, try the best search box (0)
 //                  [13] freeze the track log (0)
+//                  [14] slide learning: learn while the rods slide, dark players only (0)
+//                  [15] cut fix: work out the center of a partly hidden ball (0)
 //                  [16] learn: write 1 to learn a new background. Reads 0.
 //   0x04 CROP_X    [9:0] x0 (0)          [25:16] x1 (639)
 //   0x08 CROP_Y    [9:0] y0 (0)          [25:16] y1 (399)
@@ -30,6 +32,7 @@
 //   0x2C TRK_WIN   [7:0] win_half (24)   [15:8] coast_max (15)
 //   0x30 TRK_XWALL [9:0] wall_left (0)   [25:16] wall_right (639)   end walls:
 //                  where the ball CENTRE is when it touches the end wall
+//   0x34 TRK_GOAL  [9:0] goal mouth top (150)  [25:16] bottom (232)
 //   0x40..0x5C     MASK0..MASK7: [9:0] x0  [25:16] x1  [31] on (all off)
 //                  x0 / x1 are the strip's edges at row 0 (the top of the picture)
 //   0x60..0x7C     MASK0..MASK7 slope: [7:0] signed, pixels the edges move right
@@ -65,6 +68,9 @@
 //                  (120 columns x 33 rows of 16 x 32-pixel characters on 1920 x 1080)
 //   0xC4 HUD_DATA  (write) [7:0] character  [11:8] colour  [12] dark box behind it;
 //                  writes the cell at HUD_ADDR, then HUD_ADDR moves on by 1
+//   ---- a player has the ball (see ball_held.v), read only ----
+//   0xC8 HELD_POS  [13:0] x  [29:16] y  (px x 16): where the covered ball should be
+//   0xCC HELD_INFO [0] held  [1] went into a goal  [6:4] which rod (0..7, left to right)
 //
 // HOW THE AXI HANDSHAKE WORKS HERE (the simplest correct way)
 //   Write: wait until the address AND the data are both valid, then raise
@@ -111,6 +117,7 @@ module vision_regs (
     output reg [31:0] trk_wall,
     output reg [31:0] trk_win,
     output reg [31:0] trk_xwall,
+    output reg [31:0] trk_goal,       // goal mouth (TRK_GOAL)
     output    [255:0] masks,          // MASK7 .. MASK0
     output     [63:0] mask_slopes,    // slope7 .. slope0
     output reg        learn_start,    // 1-clock pulse when CTRL[16] is written as 1
@@ -123,6 +130,8 @@ module vision_regs (
     input      [31:0] st_trk_pred,
     input      [31:0] st_frame,
     input      [31:0] st_trk_info,
+    input      [31:0] st_held_pos,
+    input      [31:0] st_held_info,
 
     // ---- track log (track_log.v) ----
     input     [127:0] log_data,       // the record at log_raddr
@@ -174,6 +183,7 @@ module vision_regs (
             trk_wall <= {6'd0, 10'd392, 6'd0, 10'd7};  // walls 7 and 392
             trk_win  <= {16'd0, 8'd15, 8'd24};         // coast 15 frames, window +/- 24
             trk_xwall <= {6'd0, 10'd639, 6'd0, 10'd0}; // end walls 0 and 639 (= off)
+            trk_goal  <= {6'd0, 10'd232, 6'd0, 10'd150};
             log_raddr <= 13'd0;
             disp_ctrl <= 32'h0000_0007;                // path, text, path blended: all on
             hud_we    <= 0;
@@ -210,6 +220,7 @@ module vision_regs (
                     6'd10: trk_wall <= s_axi_wdata;   // 0x28
                     6'd11: trk_win  <= s_axi_wdata;   // 0x2C
                     6'd12: trk_xwall <= s_axi_wdata;  // 0x30
+                    6'd13: trk_goal  <= s_axi_wdata;  // 0x34
                     6'd16: mask0    <= s_axi_wdata;   // 0x40
                     6'd17: mask1    <= s_axi_wdata;
                     6'd18: mask2    <= s_axi_wdata;
@@ -266,6 +277,7 @@ module vision_regs (
             6'd10: rd_word = trk_wall;         // 0x28
             6'd11: rd_word = trk_win;          // 0x2C
             6'd12: rd_word = trk_xwall;        // 0x30
+            6'd13: rd_word = trk_goal;         // 0x34
             6'd16: rd_word = mask0;            // 0x40
             6'd17: rd_word = mask1;
             6'd18: rd_word = mask2;
@@ -299,6 +311,8 @@ module vision_regs (
             6'd46: rd_word = log_count;                // 0xB8
             6'd47: rd_word = disp_ctrl;                // 0xBC
             6'd48: rd_word = {20'd0, hud_addr};        // 0xC0
+            6'd50: rd_word = st_held_pos;              // 0xC8
+            6'd51: rd_word = st_held_info;             // 0xCC
             default: rd_word = 32'd0;
         endcase
     end

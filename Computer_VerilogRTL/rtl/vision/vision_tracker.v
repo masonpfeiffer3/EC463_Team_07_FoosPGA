@@ -13,6 +13,7 @@
 //   ball_track   : Kevin's tracker, UNCHANGED (tracking/rtl/track/ball_track.v):
 //                  smoothing filter, coasting, wall bounces, prediction at the
 //                  rod, and the search window for the next frame
+//   ball_held    : v7: says when a player covers the ball, or it went into a goal
 //   vision_regs  : settings and status for Linux (AXI4-Lite, see vision_regs.v)
 //
 // Everything runs on the pixel clock (pl_clk1, 200 MHz). The AXI port is on
@@ -31,7 +32,8 @@
 `timescale 1ns / 1ps
 
 module vision_tracker #(
-    parameter LEARN_FRAMES = 64          // background learning length (frames)
+    parameter LEARN_FRAMES = 64,         // background learning length (frames)
+    parameter SLIDE_FRAMES = 2048        // the same for slide learning (CTRL[14])
 ) (
     // These two lines tell Vivado that s_axi runs on clk and resets with resetn.
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
@@ -132,6 +134,13 @@ module vision_tracker #(
     wire  [4:0] trk_gap;
     wire [31:0] st_trk_info = {23'd0, trk_gap, trk_k};
 
+    wire        held, goal;                 // ball_held: a player covers the ball / it's in a goal
+    wire  [2:0] held_rod;
+    wire [13:0] held_x, held_y;
+    wire [31:0] trk_goal;
+    wire [31:0] st_held_pos  = {2'd0, held_y, 2'd0, held_x};
+    wire [31:0] st_held_info = {25'd0, held_rod, 2'd0, goal, held};
+
     vision_regs regs (
         .clk(clk), .resetn(resetn),
         .s_axi_awaddr(s_axi_awaddr), .s_axi_awvalid(s_axi_awvalid), .s_axi_awready(s_axi_awready),
@@ -143,11 +152,11 @@ module vision_tracker #(
         .s_axi_rvalid(s_axi_rvalid), .s_axi_rready(s_axi_rready),
         .ctrl(ctrl), .crop_x(crop_x), .crop_y(crop_y), .blob(blob), .ball(ball),
         .trk_gain(trk_gain), .trk_rod(trk_rod), .trk_wall(trk_wall), .trk_win(trk_win),
-        .trk_xwall(trk_xwall),
+        .trk_xwall(trk_xwall), .trk_goal(trk_goal),
         .masks(masks), .mask_slopes(slopes), .learn_start(learn_start),
         .st_det_pos(st_det_pos), .st_det_info(st_det_info), .st_trk_pos(st_trk_pos),
         .st_trk_vel(st_trk_vel), .st_trk_pred(st_trk_pred), .st_frame(st_frame),
-        .st_trk_info(st_trk_info),
+        .st_trk_info(st_trk_info), .st_held_pos(st_held_pos), .st_held_info(st_held_info),
         .log_data(log_rd_data), .log_head(log_head), .log_count(log_count),
         .log_raddr(log_raddr),
         .disp_ctrl(disp_ctrl), .hud_we(hud_we), .hud_waddr(hud_waddr), .hud_wdata(hud_wdata)
@@ -187,7 +196,7 @@ module vision_tracker #(
     // =========================================================================
     // Detection
     // =========================================================================
-    ball_detect #(.LEARN_FRAMES(LEARN_FRAMES)) detect (
+    ball_detect #(.LEARN_FRAMES(LEARN_FRAMES), .SLIDE_FRAMES(SLIDE_FRAMES)) detect (
         .clk(clk), .resetn(resetn),
         .pix_valid(pix_valid), .pix_data(pix_data), .pix_x(pix_x), .pix_y(pix_y),
         .pix_sof(pix_sof), .pix_eof(pix_eof),
@@ -198,6 +207,8 @@ module vision_tracker #(
         .auto_relearn(ctrl[11]),
         .rescue_on(ctrl[12]),
         .learn_start (learn_start),
+        .slide_mode  (ctrl[14]),
+        .cut_fix     (ctrl[15]),
         .crop_x0(crop_x[9:0]), .crop_x1(crop_x[25:16]),
         .crop_y0(crop_y[9:0]), .crop_y1(crop_y[25:16]),
         .min_count(blob[9:0]), .max_count(blob[25:16]), .ball_area(ball[9:0]),
@@ -233,6 +244,18 @@ module vision_tracker #(
         .pred_valid(pred_valid), .pred_y(pred_y), .pred_frames(pred_frames),
         .evt_bounce(evt_bounce), .evt_hit(evt_hit), .trk_frame(trk_frame),
         .trk_k(trk_k), .trk_gap(trk_gap)
+    );
+
+    // =========================================================================
+    // Covered by a player? (the ball vanished next to a rod)
+    // =========================================================================
+    ball_held covered (
+        .clk(clk), .resetn(resetn),
+        .trk_valid(trk_valid), .trk_state(trk_state), .trk_vx(trk_vx),
+        .meas_found(meas_found), .meas_x(meas_x), .meas_y(meas_y),
+        .masks(masks), .mask_slopes(slopes),
+        .goal_y0(trk_goal[9:0]), .goal_y1(trk_goal[25:16]),
+        .held(held), .goal(goal), .held_rod(held_rod), .held_x(held_x), .held_y(held_y)
     );
 
     // confidence out to the goalie strategy (foos_goalie_axi)

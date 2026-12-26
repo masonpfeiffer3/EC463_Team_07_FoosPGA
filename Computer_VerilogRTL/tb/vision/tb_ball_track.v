@@ -7,8 +7,8 @@
 //   PASS or FAIL; the last line says how many failed.
 //
 //   Run (from hw/):
-//     iverilog -g2005 -o tb_bt sim/vision/tb_ball_track.v rtl/vision/tracker/ball_track.v
-//     vvp tb_bt
+//     iverilog -g2005 -o build/tb_bt tb/vision/tb_ball_track.v rtl/vision/ball_track.v
+//     vvp build/tb_bt
 //
 //   The table used here: side walls y = 70 and 312, end walls x = 106 and
 //   578, goalie rod at x = 555 (like the real table in the photos).

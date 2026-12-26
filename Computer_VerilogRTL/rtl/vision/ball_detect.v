@@ -107,12 +107,16 @@
 
 module ball_detect #(
     parameter LEARN_FRAMES = 64,  // learning lasts this many frames (every 4th is used)
+    parameter SLIDE_FRAMES = 2048, // "slide" learning lasts this long (~10 s at 211 fps)
     parameter SEED_HALF    = 32,  // the SEED area is the seed box center +/- this
     parameter RESCUE_AFTER = 2,   // coasting frames before trying the search candidate
     parameter ACQ_GROW     = 32,  // after a NEW sighting, look this much wider next frame
     parameter RELEARN_PIX  = 20000, // auto re-learn: this many changed pixels...
     parameter RELEARN_RUN  = 6,     // ...for this many frames in a row
-    parameter EDGE_MIN     = 4      // blob pixels next to a mask that make it "partly hidden"
+    parameter EDGE_MIN     = 4,     // blob pixels next to a mask that make it "partly hidden"
+    parameter CUT_WIDTH    = 11,    // a blob this narrow or less is a partly hidden ball (px)
+    parameter CUT_REACH    = 20,    // ...if a rod is at most this far from its middle (px)
+    parameter CUT_RADIUS   = 7      // from the ball's outermost pixel to its center (px)
 ) (
     input             clk,
     input             resetn,       // active-LOW reset
@@ -132,6 +136,9 @@ module ball_detect #(
     input             auto_relearn, // 1 = re-learn by itself after a big lighting change
     input             rescue_on,    // 1 = "rescue" a coasting tracker (see the top; v5: off)
     input             learn_start,  // 1-clock pulse: learn a new background
+    input             slide_mode,   // 1 = learn while the rods slide (keep the brightest
+                                    //     value of each pixel, so dark players disappear)
+    input             cut_fix,      // 1 = work out the center of a partly hidden ball
     input       [9:0] crop_x0,      // crop window (inclusive): the playfield
     input       [9:0] crop_x1,
     input       [9:0] crop_y0,
@@ -180,7 +187,20 @@ module ball_detect #(
     // Learning takes LEARN_FRAMES frames and uses every 4th one (16 samples
     // over ~0.3 s by default), like tracker.py which takes every 4th of 30.
     // Spreading the samples out averages away noise and light flicker.
-    reg  [7:0] learn_count;     // frames since learning started
+    //
+    // SLIDE learning (slide_mode = 1): somebody slides every rod back and forth
+    // while we learn, with no ball and no hands over the table. Each pixel keeps
+    // the BRIGHTEST value it sees. A dark player only covers a spot for part of
+    // the time, so what stays is the table and rod behind it: a background with
+    // no players in it. Then a player that moves later never uncovers something
+    // "brighter than the background", which is what used to look like a ball.
+    //   - needs DARK players: a white player would be kept instead of removed
+    //   - lasts SLIDE_FRAMES, so there's time to slide every rod
+    //   - auto re-learn is off in this mode: a re-learn during a game would
+    //     keep the moving ball's trail in the background
+    reg [11:0] learn_count;     // frames since learning started
+    reg        slide_on;        // this learning run is a slide run
+    wire [11:0] learn_last = slide_on ? SLIDE_FRAMES : LEARN_FRAMES;
     reg        learn_pending;   // learning was asked for, waiting for a frame start
     reg        learning_on;     // learning is in progress during this frame
     reg        frame_learn;     // this frame is written into the background
@@ -206,6 +226,7 @@ module ball_detect #(
             learning_on   <= 0;
             frame_learn   <= 0;
             frame_first   <= 0;
+            slide_on      <= 0;
             bg_ready      <= 0;
             look_src      <= LOOK_SEARCH;
             look_x0 <= 0;  look_x1 <= 2047;  look_y0 <= 0;  look_y1 <= 2047;
@@ -219,11 +240,12 @@ module ball_detect #(
                     learn_count   <= 1;
                     frame_learn   <= 1;
                     frame_first   <= 1;
+                    slide_on      <= slide_mode;
                     bg_ready      <= 0;               // old background is being replaced
                 end
                 else if (learning_on) begin
                     frame_first <= 0;
-                    if (learn_count == LEARN_FRAMES) begin
+                    if (learn_count == learn_last) begin
                         learning_on <= 0;             // done
                         frame_learn <= 0;
                         bg_ready    <= 1;
@@ -267,7 +289,7 @@ module ball_detect #(
             end
 
             // written last so a request on a frame-start clock isn't lost
-            if (learn_start || relearn_now)
+            if (learn_start || (relearn_now && !slide_mode))
                 learn_pending <= 1;
         end
     end
@@ -321,7 +343,15 @@ module ball_detect #(
     // quarter of the way towards the new pixel, (3 x old + new) / 4. That's a
     // running average over the last few samples, which smooths out noise.
     wire  [9:0] avg_sum    = bg + bg + bg + p_data + 2;   // +2 rounds the /4
-    wire  [7:0] learn_byte = frame_first ? p_data : avg_sum[9:2];
+
+    // Slide learning: only ever go UP, half of the way each time. Going half way
+    // instead of jumping means one noisy sample can't set the value by itself.
+    wire  [8:0] half_sum   = bg + p_data;
+    wire  [7:0] slide_byte = (p_data > bg) ? half_sum[8:1] : bg;
+
+    wire  [7:0] learn_byte = frame_first ? p_data
+                           : slide_on    ? slide_byte
+                                         : avg_sum[9:2];
 
     // Collect 8 bytes, then write them as one word. Each new byte goes in at
     // the top and pushes the others down, so pixel 0 ends up in bits 7:0.
@@ -857,6 +887,7 @@ module ball_detect #(
                S_AREA   = 3'd2,   // box area
                S_CHECK  = 3'd3,   // decide what this frame means
                S_DIVIDE = 3'd4,   // wait for centroid = sum / count
+               S_ROD    = 3'd7,   // partly hidden ball: which side is the rod on?
                S_SEND   = 3'd5;   // pulse meas_valid
     reg  [2:0] state;
     reg  [1:0] wait_cnt;
@@ -896,9 +927,45 @@ module ball_detect #(
     wire [13:0] box_x16 = {wb_col - 6'd1, 8'd0} + quo_x[13:0] - 14'd16;
     wire [13:0] box_y16 = {1'b0, wb_row - 5'd1, 8'd0} + quo_y[13:0] - 14'd16;
 
+    // ---- partly hidden ball (cut_fix) ----
+    // When a player or rod covers part of the ball, the centroid is the center
+    // of the part we SEE, 4 px or more off. But the ball's outer edge on the
+    // open side is still there, and the real center is one radius from it.
+    //   - partly hidden? the blob is narrower than a whole ball
+    //   - on which side? players are always on a rod, so it's the side where
+    //                    the nearest rod is
+    // Example: narrow blob, rod to its right -> center x = left edge + radius.
+    // y keeps the centroid: a player on a rod covers the ball from the side.
+    //
+    // The rods come from the mask registers, also from masks that are switched
+    // off ([31] = 0): middle of x0..x1, leaning with the slope. S_ROD looks at
+    // one rod per clock.
+    reg   [3:0] rod_n;                                           // rod being looked at (8 = done)
+    wire [31:0] rod_m    = masks[32*rod_n[2:0] +: 32];
+    wire  [7:0] rod_s    = mask_slopes[8*rod_n[2:0] +: 8];
+    wire [10:0] blob_2y  = min_y[9:0] + max_y[9:0];              // blob's middle, x 2
+    wire [10:0] blob_2x  = min_x[9:0] + max_x[9:0];
+    reg signed [19:0] rod_lean;                                  // slope * y, clock 1
+    reg        [10:0] rod_2x0;                                   // x0 + x1,   clock 1
+    reg               rod_ok;
+    wire signed [12:0] rod_2x   = $signed({2'b00, rod_2x0}) + $signed(rod_lean[19:8]);   // clock 2
+    wire signed [12:0] rod_diff = rod_2x - $signed({2'b00, blob_2x});                    // + = to the right
+    wire        [12:0] rod_dist = rod_diff[12] ? -rod_diff : rod_diff;
+    reg        [12:0] near_dist;                                 // nearest rod so far, x 2
+    reg               near_right;
+
+    always @(posedge clk) begin
+        rod_lean <= $signed(rod_s) * $signed({1'b0, blob_2y});
+        rod_2x0  <= rod_m[9:0] + rod_m[25:16];
+        rod_ok   <= (rod_m[25:16] != 0) && (rod_n < 8);          // register is filled in
+    end
+
     always @(posedge clk) begin
         if (!resetn) begin
             state      <= S_IDLE;
+            rod_n      <= 0;
+            near_dist  <= 13'd4095;
+            near_right <= 0;
             div_start  <= 0;
             meas_valid <= 0;
             meas_found <= 0;
@@ -992,7 +1059,27 @@ module ball_detect #(
                     meas_x     <= use_box ? box_x16 : quo_x[13:0];
                     meas_y     <= use_box ? box_y16 : quo_y[13:0];
                     meas_found <= 1;
-                    state      <= S_SEND;
+                    rod_n      <= 0;
+                    near_dist  <= 13'd4095;
+                    state      <= (cut_fix && !use_box && f_w <= CUT_WIDTH) ? S_ROD : S_SEND;
+                end
+
+                // ---- partly hidden: one radius from the edge we can see ----
+                S_ROD: begin
+                    rod_n <= rod_n + 4'd1;
+                    // (rod_2x is for the rod of the clock before)
+                    if (rod_n != 0 && rod_ok && rod_dist < near_dist) begin
+                        near_dist  <= rod_dist;
+                        near_right <= !rod_diff[12];
+                    end
+                    if (rod_n == 4'd9) begin
+                        if (near_dist <= 2 * CUT_REACH) begin
+                            meas_x       <= near_right ? {min_x[9:0] + CUT_RADIUS, 4'd0}
+                                                       : {max_x[9:0] - CUT_RADIUS, 4'd0};
+                            meas_partial <= 1;       // still less exact than a whole ball
+                        end
+                        state <= S_SEND;
+                    end
                 end
 
                 // ---- tell ball_track ----
