@@ -20,7 +20,7 @@
 # HOW TO RUN
 #   1. Clone this repo. The files are found from this script's own location.
 #   2. Open the project and the block design. SAVE A COPY FIRST.
-#   3. Tcl Console:  source <path>/sw/scripts/add_foos_goalie.tcl
+#   3. Tcl Console:  source <path>/Computer_VerilogRTL/vivado/add_foos_goalie.tcl
 #   If it stops with an error, nothing after that point was changed.
 # =============================================================================
 

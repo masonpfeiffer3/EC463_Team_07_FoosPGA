@@ -1,3 +1,6 @@
 # Computer_RTOSControl
 
-RPU tile (Cortex-R5F, bare-metal/RTOS) — hard-real-time control code built in Vitis, loaded onto the R5 cores by Linux via remoteproc. Used for timing-critical control loops (e.g. rod actuation) that can't tolerate Linux scheduling jitter.
+**Status: empty, not used.** This folder is for code on the KV260's real-time processor (Cortex-R5F).
+
+We planned it for control loops that Linux is too slow for. The FPGA does all of that now, so nothing needs it at the
+moment. It could take over slower decisions later, for example when to pass or shoot with a second rod.

@@ -7,6 +7,11 @@ v6 hides a strip around every rod, because the white players look like the
 ball. That also hides the ball whenever it is near a rod. v7 lets the masks be
 switched off.
 
+![v6 and v7 on the same camera frames](media/camera_v6_vs_v7.gif)
+
+How the blocks work is explained in [DETECTION.md](../rtl/vision/DETECTION.md) and
+[TRACKING.md](../rtl/vision/TRACKING.md).
+
 ## What is new
 
 | Change | File | Switch |

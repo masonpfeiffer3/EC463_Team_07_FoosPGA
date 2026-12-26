@@ -5,7 +5,7 @@ motion core → serializer → Pmod pins. The decoder replays what the PCB's
 '595s would do with the captured SCLK/SDO/STROBE and counts every STEP pulse,
 so you can check it against the FPGA's POSITION register.
 
-Simulated end to end (`tb/tb_la_bench.v`): the decoder reproduces POSITION
+Simulated end to end (`tb_la_bench.v`, not in this repo): the decoder reproduces POSITION
 exactly from both a VCD and a 24 MS/s CSV capture.
 
 ## 1. Build a SLOW_TEST bitstream
@@ -85,4 +85,4 @@ fastest step rate seen             ~5300 Hz   (5000 cruise; one-frame jitter per
 | frames OK, no STEP pulses | Axis not enabled: E-stop bit 0 → check the SDI pull-up |
 | EN never goes to 1 | `servo_on()` raised: read the printed faults |
 | net ≠ POSITION | Capture started late or ended early, or sample rate < 24 MS/s; re-capture |
-| steps while EN = 0 > 0 | Real bug: stop and send me the capture |
+| steps while EN = 0 > 0 | Real bug: stop and find it before connecting a motor |
